@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabajo Social | Informes Sociales y Charlas Mensuales</title>
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #f8fbff;
+      --white: #ffffff;
+      --text: #17324d;
+      --muted: #5b6f86;
+      --line: #d9e6f2;
+      --primary: #b8d8f1;
+      --primary-strong: #84b9e3;
+      --primary-soft: #edf6fd;
+      --gold: #d9b46b;
+      --gold-dark: #b78b37;
+      --shadow: 0 10px 30px rgba(32, 68, 104, 0.08);
+      --shadow-soft: 0 6px 18px rgba(23, 50, 77, 0.06);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 45%, #eef6fc 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid rgba(133, 185, 227, 0.35);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      color: #3b6d97;
+      font-size: 0.9rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(217, 180, 107, 0.14);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 54px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.1;
+      margin: 14px 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #e2c27f 0%, #d6af61 100%);
+      color: white;
+      box-shadow: 0 10px 18px rgba(183, 139, 55, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px rgba(183, 139, 55, 0.28);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: #bdd2e6;
+    }
+
+    /* NAVBAR */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(217, 230, 242, 0.85);
+    }
+
+    .nav {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #eef7ff 0%, #dceefb 100%);
+      border: 1px solid #d8e7f4;
+      box-shadow: var(--shadow-soft);
+      font-size: 1.35rem;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-text strong {
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #274764;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: white;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      margin: 4px auto;
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 70px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 18px 0 18px;
+      max-width: 720px;
+    }
+
+    .hero-copy p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .hero-point {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-point strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-point span {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid #dce8f3;
+      background:
+        linear-gradient(135deg, rgba(184, 216, 241, 0.24), rgba(255,255,255,0.92)),
+        url("https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.22) 100%);
+    }
+
+    .hero-card {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(217, 230, 242, 0.9);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    /* SERVICES */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+      transition: 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #edf7ff 0%, #d8ebf9 100%);
+      border: 1px solid #d5e5f3;
+      margin-bottom: 22px;
+      font-size: 1.8rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .service-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #39526d;
+      font-size: 0.95rem;
+    }
+
+    .service-list li::before {
+      content: "•";
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .feature-badge {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      background: linear-gradient(180deg, #fff9ec 0%, #f4e1b2 100%);
+      border: 1px solid rgba(217, 180, 107, 0.35);
+    }
+
+    .feature h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* TALK CTA */
+    .talk-cta {
+      background:
+        linear-gradient(135deg, rgba(184, 216, 241, 0.22), rgba(255,255,255,0.98)),
+        white;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 42px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .talk-cta h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.05;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .talk-cta p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* CONTACT */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+    }
+
+    .contact-panel,
+    .contact-form {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-panel h3,
+    .contact-form h3 {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #ebf2f8;
+    }
+
+    .contact-list li:last-child {
+      border-bottom: none;
+    }
+
+    .contact-list span:first-child {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #eff7fd;
+      border: 1px solid #d6e7f4;
+      flex-shrink: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #26415d;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid #d9e6f2;
+      background: #fbfdff;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: #9fc7e7;
+      box-shadow: 0 0 0 4px rgba(132, 185, 227, 0.14);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(217, 230, 242, 0.8);
+      background: rgba(255,255,255,0.55);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-row p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #35516f;
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 460px;
+      }
+
+      .hero-copy h1 {
+        max-width: 100%;
+      }
+
+      .talk-cta {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-mobile {
+        display: none;
+        padding: 0 0 18px;
+      }
+
+      .nav-mobile.open {
+        display: block;
+      }
+
+      .nav-mobile-links {
+        display: grid;
+        gap: 10px;
+      }
+
+      .nav-mobile-links a {
+        padding: 14px 16px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow-soft);
+        color: #294764;
+        font-weight: 500;
+      }
+
+      .hero-points,
+      .cards-grid,
+      .features-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-visual {
+        min-height: 400px;
+      }
+
+      .hero-card {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 20px, var(--container));
+      }
+
+      .nav {
+        min-height: 72px;
+      }
+
+      .brand-text strong {
+        font-size: 1rem;
+      }
+
+      .brand-text span {
+        font-size: 0.78rem;
+      }
+
+      .hero-copy h1 {
+        font-size: 2.2rem;
+      }
+
+      .service-card,
+      .contact-panel,
+      .contact-form {
+        padding: 22px;
+      }
+
+      .talk-cta {
+        padding: 28px 22px;
+      }
+
+      .section-heading {
+        margin-bottom: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="#inicio" class="brand" aria-label="Inicio Trabajo Social">
+          <div class="brand-mark">💙</div>
+          <div class="brand-text">
+            <strong>Trabajo Social</strong>
+            <span>Informes sociales y charlas mensuales</span>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#charlas">Charlas</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar informe</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="nav-mobile" id="mobileMenu">
+        <div class="nav-mobile-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#charlas">Charlas</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow fade-up">Atención profesional y cercana</div>
+
+            <h1 class="fade-up delay-1">
+              Solicitud de informes sociales y charlas mensuales
+            </h1>
+
+            <p class="fade-up delay-2">
+              Un espacio claro, confiable y humano para orientar procesos sociales,
+              solicitar informes y acceder a charlas mensuales con un enfoque
+              profesional, elegante y accesible.
+            </p>
+
+            <div class="hero-actions fade-up delay-3">
+              <a href="#contacto" class="btn btn-primary">Solicitar informe</a>
+              <a href="#charlas" class="btn btn-secondary">Ver charlas mensuales</a>
+            </div>
+
+            <div class="hero-points">
+              <div class="hero-point fade-up delay-1">
+                <strong>+100</strong>
+                <span>Personas orientadas y acompañadas</span>
+              </div>
+              <div class="hero-point fade-up delay-2">
+                <strong>Mensual</strong>
+                <span>Charlas y espacios de información</span>
+              </div>
+              <div class="hero-point fade-up delay-3">
+                <strong>Rápido</strong>
+                <span>Proceso claro para solicitar informes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual fade-up delay-2" aria-hidden="true">
+            <div class="hero-card">
+              <h3>Atención social con enfoque humano</h3>
+              <p>
+                Solicita tu informe social, conoce las próximas charlas y accede
+                a orientación en un entorno simple, moderno y profesional.
+              </p>
+              <a href="#servicios" class="btn btn-secondary">Conocer servicios</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Servicios principales</div>
+          <h2>Dos líneas de atención claras y bien definidas</h2>
+          <p>
+            La web está pensada para destacar lo más importante: solicitud de informes
+            sociales y acceso a charlas mensuales.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card fade-up">
+            <div class="service-icon">📋</div>
+            <h3>Solicitud de informes sociales</h3>
+            <p>
+              Espacio dedicado a personas, familias o instituciones que necesiten
+              un informe social con un proceso claro y ordenado.
+            </p>
+
+            <ul class="service-list">
+              <li>Recepción de antecedentes</li>
+              <li>Evaluación y orientación inicial</li>
+              <li>Informe con enfoque profesional</li>
+              <li>Comunicación clara durante el proceso</li>
+            </ul>
+
+            <a href="#contacto" class="btn btn-primary">Solicitar ahora</a>
+          </article>
+
+          <article class="service-card fade-up delay-1">
+            <div class="service-icon">🎤</div>
+            <h3>Charlas mensuales</h3>
+            <p>
+              Encuentros diseñados para informar, orientar y entregar herramientas
+              prácticas sobre temáticas sociales de interés.
+            </p>
+
+            <ul class="service-list">
+              <li>Charlas online o presenciales</li>
+              <li>Temas de orientación social y familiar</li>
+              <li>Inscripción simple y rápida</li>
+              <li>Comunicación mensual de fechas y cupos</li>
+            </ul>
+
+            <a href="#charlas" class="btn btn-primary">Ver programación</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section" id="beneficios">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">¿Cómo podemos ayudarte?</div>
+          <h2>Un diseño pensado para transmitir confianza, claridad y profesionalismo</h2>
+          <p>
+            Esta estructura funciona bien para una marca de trabajo social porque
+            mantiene una estética limpia, elegante y cercana.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature fade-up">
+            <div class="feature-badge">🤝</div>
+            <h3>Atención personalizada</h3>
+            <p>
+              Cada solicitud se aborda con cercanía, escucha activa y orientación
+              adaptada a la realidad de cada caso.
+            </p>
+          </article>
+
+          <article class="feature fade-up delay-1">
+            <div class="feature-badge">👨‍👩‍👧</div>
+            <h3>Apoyo familiar</h3>
+            <p>
+              Espacios orientados al acompañamiento de familias, derivaciones,
+              contención y apoyo en procesos sociales.
+            </p>
+          </article>
+
+          <article class="feature fade-up delay-2">
+            <div class="feature-badge">💡</div>
+            <h3>Charlas educativas</h3>
+            <p>
+              Contenido mensual útil y comprensible para entregar herramientas
+              concretas a la comunidad.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TALKS CTA -->
+    <section class="section" id="charlas">
+      <div class="container">
+        <div class="talk-cta fade-up">
+          <div>
+            <div class="eyebrow">Próximas actividades</div>
+            <h2>Participa en nuestras charlas mensuales</h2>
+            <p>
+              Puedes usar esta sección para publicar la próxima fecha, modalidad,
+              tema principal y un botón de inscripción o contacto.
+            </p>
+          </div>
+
+          <div>
+            <a href="#contacto" class="btn btn-primary">Reservar cupo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Contacto</div>
+          <h2>Solicita información o agenda una orientación</h2>
+          <p>
+            Aquí puedes captar solicitudes de informes, consultas sobre charlas
+            y mensajes generales.
+          </p>
+        </div>
+
+        <div class="contact-wrap">
+          <aside class="contact-panel fade-up">
+            <h3>Hablemos</h3>
+            <p>
+              Puedes reemplazar estos datos por tu correo real, WhatsApp,
+              dirección o redes sociales.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span>📍</span>
+                <div>
+                  <strong>Ubicación</strong><br>
+                  Atención presencial y online
+                </div>
+              </li>
+              <li>
+                <span>✉️</span>
+                <div>
+                  <strong>Correo</strong><br>
+                  contacto@trabajosocial.cl
+                </div>
+              </li>
+              <li>
+                <span>📞</span>
+                <div>
+                  <strong>Teléfono / WhatsApp</strong><br>
+                  +56 9 1234 5678
+                </div>
+              </li>
+              <li>
+                <span>🕒</span>
+                <div>
+                  <strong>Horario</strong><br>
+                  Lunes a viernes · 09:00 a 18:00
+                </div>
+              </li>
+            </ul>
+          </aside>
+
+          <form class="contact-form fade-up delay-1">
+            <h3>Formulario de contacto</h3>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="text" placeholder="Tu nombre" />
+              </div>
+
+              <div class="field">
+                <label for="email">Correo</label>
+                <input id="email" type="email" placeholder="tucorreo@email.com" />
+              </div>
+
+              <div class="field">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" type="tel" placeholder="+56 9 ..." />
+              </div>
+
+              <div class="field">
+                <label for="tipo">Tipo de solicitud</label>
+                <select id="tipo">
+                  <option>Solicitud de informe social</option>
+                  <option>Consulta por charla mensual</option>
+                  <option>Orientación general</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="mensaje">Mensaje</label>
+                <textarea
+                  id="mensaje"
+                  placeholder="Cuéntanos brevemente en qué podemos ayudarte..."
+                ></textarea>
+              </div>
+
+              <div class="field full">
+                <button type="submit" class="btn btn-primary">
+                  Enviar solicitud
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <p>© 2026 Trabajo Social. Diseño minimalista, elegante y responsive.</p>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#charlas">Charlas</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileLinks = mobileMenu.querySelectorAll("a");
+
+    menuToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+      });
+    });
+
+    // Demo submit
+    const form = document.querySelector(".contact-form form") || document.querySelector(".contact-form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Formulario de ejemplo enviado. Aquí luego puedes conectarlo a tu backend o correo.");
+    });
+  </script>
+</body>
+</html>
